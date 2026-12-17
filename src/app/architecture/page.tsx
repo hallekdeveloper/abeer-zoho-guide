@@ -8,7 +8,7 @@ export default function ArchitecturePage() {
     <>
       <PageHeader
         title="Architecture & data rules"
-        description="HIS C-Med is the clinical source of truth. Zoho owns leads, marketing, and non-clinical relationship data."
+        description="Zoho CRM Plus owns engagement. HIS C-Med is clinical source of truth. Grandstream is telephony — both integrate into CRM Plus."
       />
 
       <section className="section">

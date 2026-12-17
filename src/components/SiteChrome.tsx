@@ -15,7 +15,7 @@ export function SiteNav() {
             Hallek
           </div>
           <div className="text-[11px] tracking-wide text-white/60 uppercase">
-            Al Abeer · Zoho implementation
+            Al Abeer · Zoho CRM Plus
           </div>
         </Link>
 
@@ -71,9 +71,9 @@ export function SiteFooter() {
       <div className="wrap flex flex-col gap-2 py-6 text-sm text-[var(--muted)] md:flex-row md:items-center md:justify-between">
         <span>
           <strong className="text-[var(--ink)]">Hallek Technologies</strong> ·
-          Al Abeer Zoho CRM Plus solution guide
+          Al Abeer · Zoho CRM Plus complete solution guide
         </span>
-        <span>BRD · Questionnaire · Discovery transcript</span>
+        <span>BRD · Questionnaire · CRM Plus suite</span>
       </div>
     </footer>
   );

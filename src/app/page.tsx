@@ -12,15 +12,18 @@ export default function HomePage() {
               Hallek · Zoho Premium Partner
             </p>
             <h1 className="text-4xl text-white md:text-5xl">
-              Al Abeer Zoho CRM Plus
+              Al Abeer on Zoho CRM Plus
             </h1>
             <p className="mt-4 max-w-xl text-lg text-white/80">
-              Implementation solution — watch how data flows, then configure
-              Zoho step by step.
+              Complete CRM Plus solution — every app, every integration, every
+              micro-step. Watch data flows, then configure the suite.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/flows" className="btn btn-primary">
-                Open animated flows
+              <Link href="/solution" className="btn btn-primary">
+                Full CRM Plus solution
+              </Link>
+              <Link href="/flows" className="btn btn-ghost">
+                Animated flows
               </Link>
               <Link href="/implement" className="btn btn-ghost">
                 Micro-step runbook
@@ -50,28 +53,34 @@ export default function HomePage() {
         <div className="wrap">
           <h2>Start here</h2>
           <p className="lead">
-            Use Flows to see data movement. Use Implement to configure Zoho. Use
-            Checklist to track progress.
+            Everything below is for <strong>Zoho CRM Plus</strong>. Open the
+            full solution first, then flows and the runbook.
           </p>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                href: "/flows",
-                t: "1. Process flows",
-                d: "Animated data packets + Zoho build steps under each flow.",
+                href: "/solution",
+                t: "1. CRM Plus solution",
+                d: "Complete suite map, R1–R4 releases, micro-details per app.",
                 anim: "rise",
               },
               {
-                href: "/architecture",
-                t: "2. Architecture",
-                d: "Which system owns what. What data is allowed in CRM vs HIS only.",
+                href: "/flows",
+                t: "2. Process flows",
+                d: "Animated data packets + CRM Plus build steps under each flow.",
                 anim: "rise-2",
               },
               {
-                href: "/implement",
-                t: "3. Implement",
-                d: "Week 0 → Go-live micro-steps you can tick off in Zoho.",
+                href: "/architecture",
+                t: "3. Architecture",
+                d: "CRM Plus vs HIS C-Med vs Grandstream — what data goes where.",
                 anim: "rise-3",
+              },
+              {
+                href: "/implement",
+                t: "4. Implement",
+                d: "Week 0 → Go-live micro-steps inside Zoho CRM Plus.",
+                anim: "rise",
               },
             ].map((x) => (
               <Link

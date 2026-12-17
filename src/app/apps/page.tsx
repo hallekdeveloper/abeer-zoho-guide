@@ -6,8 +6,8 @@ export default function AppsPage() {
   return (
     <>
       <PageHeader
-        title="Apps & integrations"
-        description="What each Zoho app does in this project, and how external systems connect."
+        title="CRM Plus apps & integrations"
+        description="Every Zoho CRM Plus app used for Al Abeer, plus external systems (HIS C-Med, Grandstream, WhatsApp, SMS, ads)."
       />
 
       <section className="section">

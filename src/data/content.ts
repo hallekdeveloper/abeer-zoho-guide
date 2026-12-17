@@ -3,21 +3,22 @@ export const brand = {
   client: "Al Abeer Medical Group",
   product: "Zoho CRM Plus Implementation",
   subtitle:
-    "End-to-end solution blueprint — architecture, flows, and micro-steps you can implement directly in Zoho.",
+    "Built entirely on Zoho CRM Plus — complete solution, architecture, flows, and micro-steps you configure inside the suite.",
 };
 
 export const stats = [
   { label: "Branches", value: "28" },
-  { label: "Zoho apps", value: "7+" },
+  { label: "CRM Plus apps", value: "10+" },
   { label: "Integrations", value: "7+" },
   { label: "Users (phase 1)", value: "30–50" },
 ];
 
 export const goals = [
+  "Run Al Abeer patient engagement on Zoho CRM Plus (one suite, one login)",
   "Convert digital leads into booked visits and retained patients",
-  "Replace Excel Meta downloads with one CRM pipeline",
+  "Replace Excel Meta downloads with one CRM Plus pipeline",
   "Automate WhatsApp / SMS / email / push for reminders & reactivation",
-  "Integrate HIS C-Med, app, website, call center — never replace clinical HIS",
+  "Integrate HIS C-Med + Grandstream — never replace clinical HIS",
   "Replace Asana with Zoho Projects; give CEO live Analytics dashboards",
 ];
 
@@ -35,6 +36,10 @@ export const hardRules = [
     detail: "Diagnosis, prescriptions, lab results, treatment notes, medical history.",
   },
   {
+    title: "Middleware only for web/app",
+    detail: "Website and mobile app never hold Zoho CRM OAuth tokens — all traffic via middleware.",
+  },
+  {
     title: "Assignment rule",
     detail: "Branch + Service + Language → round-robin in branch call-center team. SLA: 5 minutes.",
   },
@@ -46,72 +51,108 @@ export const hardRules = [
     title: "Lead → Contact",
     detail: "When HIS confirms appointment OR MRN is created after first visit.",
   },
+  {
+    title: "PDPL / health segments",
+    detail: "Diabetic, post-surgery, chronic segments need DPO/legal approval before CRM marketing use.",
+  },
 ];
+
+/** BRD payment installments — commercial gates before full build */
+export const payments = [
+  {
+    name: "First Payment — Project Initiation & Mobilization",
+    pct: "30%",
+    due: "Upon contract signing — kick-off, planning, setup",
+  },
+  {
+    name: "Second Payment — Discovery & Planning Completion",
+    pct: "20%",
+    due: "Upon BRD + SoW + timeline approval — before full-scale build",
+  },
+  {
+    name: "Final Payment — Project Completion & Handover",
+    pct: "50%",
+    due: "After UAT + delivery; due within 14 days of UAT Readiness Notice",
+  },
+];
+
+export const paymentNote =
+  "Payments 1+2 (50%) must be fully paid before full-scale implementation starts. Delay >14 days may suspend access.";
 
 export const apps = [
   {
     name: "Zoho CRM",
-    role: "Lead → patient journey hub",
+    role: "CRM Plus · Lead → patient hub",
     owner: "Call Center + Marketing",
     bullets: [
-      "Lead pipeline & stages",
+      "Lead pipeline & stages inside CRM Plus",
       "Branch / service / language assignment",
       "Duplicate check (Mobile + National ID + MRN)",
-      "Appointment request tracking",
-      "5-min first-contact SLA",
+      "Appointment request tracking → HIS",
+      "5-min first-contact SLA + Cliq alerts",
     ],
   },
   {
-    name: "Marketing Automation",
-    role: "Journeys & reactivation",
-    owner: "Marketing",
-    bullets: [
-      "Appointment reminder campaigns",
-      "Inactive patient reactivation",
-      "Promotional & health awareness",
-      "Campaign approval workflow",
-      "Segment: Diabetic, Dental, Lab, Optical, VIP…",
-    ],
-  },
-  {
-    name: "Zoho Desk",
-    role: "Support & complaints",
-    owner: "Customer Support",
-    bullets: [
-      "Tickets by branch + category + service",
-      "SLA & escalation rules",
-      "CSAT after close",
-      "Linked to CRM patient records",
-      "Channels: email, chat, WA, call, web",
-    ],
-  },
-  {
-    name: "SalesIQ",
-    role: "Live chat + AR/EN chatbot",
+    name: "Zoho SalesIQ",
+    role: "CRM Plus · Live chat + AR/EN chatbot",
     owner: "Marketing + Support",
     bullets: [
       "Website & mobile chat",
       "FAQ + lead qualification",
       "Appointment intent flow",
       "Handover to live agent",
-      "CRM lead creation",
+      "Creates Leads in Zoho CRM",
+    ],
+  },
+  {
+    name: "Zoho Desk",
+    role: "CRM Plus · Support & complaints",
+    owner: "Customer Support",
+    bullets: [
+      "Tickets by branch + category + service",
+      "SLA & escalation rules",
+      "CSAT after close (Survey)",
+      "Linked to CRM patient records",
+      "Channels: email, chat, WA, call, web",
+    ],
+  },
+  {
+    name: "Marketing Automation",
+    role: "CRM Plus · Journeys & reactivation",
+    owner: "Marketing",
+    bullets: [
+      "Appointment reminder journeys (24h + 2h)",
+      "Inactive patient reactivation (6 months)",
+      "Promotional & health awareness",
+      "Campaign approval workflow",
+      "Segments: VIP, branch, no-show…",
+    ],
+  },
+  {
+    name: "Zoho Campaigns",
+    role: "CRM Plus · Email blasts",
+    owner: "Marketing",
+    bullets: [
+      "Email campaigns & templates",
+      "Lists synced from CRM Contacts",
+      "Use with MA for full journey coverage",
     ],
   },
   {
     name: "Zoho Social",
-    role: "Social publishing & inbox",
+    role: "CRM Plus · Social publishing & inbox",
     owner: "Social Media",
     bullets: [
       "Post scheduling & approvals",
-      "FB, IG, LinkedIn, X, TikTok, YT, GBP…",
+      "Supported networks (FB, IG, LinkedIn, X…)",
       "Branch page tracking",
-      "Snapchat: native only (not in Zoho Social)",
+      "Snapchat: native publish; leads via LeadChain",
       "Performance reports",
     ],
   },
   {
     name: "Zoho Projects",
-    role: "Replace Asana",
+    role: "CRM Plus · Replace Asana",
     owner: "Marketing / IT / Ops",
     bullets: [
       "Campaign briefs & creative approval",
@@ -123,7 +164,7 @@ export const apps = [
   },
   {
     name: "Zoho Analytics",
-    role: "CEO & KPI dashboards",
+    role: "CRM Plus · CEO & KPI dashboards",
     owner: "Management",
     bullets: [
       "CEO / Management / Branch packs",
@@ -131,6 +172,16 @@ export const apps = [
       "Appointment show rate",
       "Campaign ROI / ROAS / CPA",
       "Support & reactivation KPIs",
+    ],
+  },
+  {
+    name: "Zoho Survey + Cliq",
+    role: "CRM Plus · Feedback & alerts",
+    owner: "Support + Ops",
+    bullets: [
+      "CSAT / post-visit surveys",
+      "Cliq: SLA breach, unassigned, HIS errors",
+      "Internal team collaboration",
     ],
   },
 ];
@@ -294,7 +345,7 @@ export const roadmap = [
     phase: "10–11",
     name: "Training, UAT, Go-Live",
     weeks: "2 weeks",
-    focus: "AR/EN training, UAT, handover, 30-day support",
+    focus: "AR/EN training, UAT 14 days, handover, 90-day in-scope support",
   },
 ];
 
@@ -308,10 +359,10 @@ export type ImplementSection = {
 export const implementSections: ImplementSection[] = [
   {
     id: "week-0",
-    title: "Week 0 — Prerequisites",
-    intro: "Blockers. Do not start full config until these are green.",
+    title: "Week 0 — CRM Plus prerequisites",
+    intro: "Blockers. Confirm Zoho CRM Plus suite access before any config.",
     steps: [
-      "Confirm CRM Plus org + data center; enable CRM, MA, Desk, SalesIQ, Social, Projects, Analytics, Cliq",
+      "Confirm Zoho CRM Plus org + data center; enable CRM, MA, Campaigns, Desk, SalesIQ, Social, Projects, Analytics, Survey, Cliq",
       "Create admins: Hallek + Digital Director + IT Manager",
       "Enable Audit Log, field encryption, export restrictions",
       "Timezone Asia/Riyadh · Currency SAR · Languages AR + EN",
@@ -319,7 +370,8 @@ export const implementSections: ImplementSection[] = [
       "Collect service catalog per branch + 30–50 user list with roles",
       "Collect API docs/sandbox: C-Med, App, Website, CC, WhatsApp AI, SMS",
       "Ad account admin for Meta/Google/TikTok/Snap/LinkedIn (LeadChain)",
-      "Security workshop: PHI boundary, National ID masking, export approval",
+      "Security workshop: PHI boundary, National ID masking, export approval, PDPL consent wording",
+      "Confirm Payments 1+2 (50%) received before full-scale Zoho build",
     ],
   },
   {
@@ -403,10 +455,10 @@ export const implementSections: ImplementSection[] = [
     title: "MA · Social · Projects",
     intro: "Growth channels and internal delivery.",
     steps: [
-      "MA segments: Inactive 6m, chronic, no-show, VIP, branch audiences",
+      "MA segments: Inactive 6m, no-show, VIP, branch audiences (chronic only after DPO/legal OK)",
       "Journeys: No-Show rebook, Inactive reactivation, Post-visit, Health awareness",
       "Campaign approval: Marketing Manager + Department Head",
-      "Zoho Social: connect supported networks; Snapchat stays native",
+      "Zoho Social: connect supported networks; Snapchat publishing stays native (not Zoho Social)",
       "Post scheduling + approval workflow; branch pages where separate",
       "Projects templates: Campaign brief→creative→approve→publish; IT CR; Ops checklist",
       "Migrate open Asana tasks once; freeze Asana on cutover",
@@ -421,21 +473,23 @@ export const implementSections: ImplementSection[] = [
       "KPIs: leads, conversion, CPA, ROAS, show rate, retention, answer rate, ROI",
       "Client fills Hallek CSV templates (cleansing is client-owned per BRD)",
       "Trial import 100 → full import; Branch Manager sign-off",
-      "Training AR+EN recorded per app; UAT 7 days from Readiness Notice",
-      "UAT scripts: Meta→assign→call→HIS→reminders; missed call; chatbot; branch filter; clinical block",
-      "Go-live: freeze Excel; enable prod connectors; 30-day hypercare; Closure Certificate",
+      "Training AR+EN recorded per app; UAT 14 calendar days from Readiness Notice (BRD)",
+      "UAT scripts (25): Meta→assign→call→HIS→reminders; missed call; chatbot; branch filter; clinical block; opt-out; export deny",
+      "Go-live: freeze Excel; enable prod connectors; 30-day hypercare + 90-day in-scope support; Closure Certificate",
     ],
   },
 ];
 
 export const nav = [
   { href: "/", label: "Overview" },
+  { href: "/solution", label: "CRM Plus Solution" },
   { href: "/architecture", label: "Architecture" },
   { href: "/flows", label: "Flows" },
   { href: "/build", label: "Zoho Build" },
   { href: "/blueprints", label: "Blueprints" },
   { href: "/apps", label: "Apps & Integrations" },
   { href: "/roadmap", label: "Roadmap" },
+  { href: "/payments", label: "Payments" },
   { href: "/implement", label: "Implement" },
   { href: "/checklist", label: "Checklist" },
 ];
