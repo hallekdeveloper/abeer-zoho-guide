@@ -84,7 +84,7 @@ export default function SolutionPage() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-2xl">Delivery releases R1–R4</h2>
+            <h2 className="mb-4 text-2xl">BRD phase map</h2>
             <div className="grid gap-3 md:grid-cols-2">
               {releaseMap.map((r) => (
                 <article key={r.release} className="card">

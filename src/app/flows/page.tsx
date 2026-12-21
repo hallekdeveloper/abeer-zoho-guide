@@ -61,7 +61,7 @@ export default function FlowsPage() {
                 "CRM Setup → Pipelines: New, Contacted, Qualified, Appointment Booked, Visited, Converted to Patient + No-Show / Lost / Cancelled / Rebooked",
                 "Lead fields required: Mobile, Branch, Service, Language, UTM/Campaign, Lost Reason, Consent",
                 "Blueprint: require Lost Reason on Lost; require Branch+Service before Qualified",
-                "On HIS Confirmed OR MRN created → Convert Lead to Contact; set MRN read-only",
+                "On HIS Confirmed OR MRN created → Convert Lead to Contact; visit and no-show then live on Appointment + Contact",
                 "Wire LeadChain + website/app webhooks so Excel Meta download is retired",
               ]}
             />
@@ -69,14 +69,15 @@ export default function FlowsPage() {
             <FlowBlock
               id="assignment"
               title="2. Lead assignment + 5-minute SLA"
-              purpose="Blue packet = successful assign. Amber packet = missing Branch/Service/Language → queue + Cliq."
-              zohoWhere="CRM Assignment Rules · Tasks · Cliq"
+              purpose="Blue packet = successful assign. Amber packet = missing Branch/Service/Language → queue + supervisor."
+              zohoWhere="CRM Assignment Rules · Tasks · supervisor alert"
               chart={diagrams.assignment}
               animated={<AssignmentAnimatedFlow />}
               steps={[
                 "Create Branch groups for call center users (28 branches)",
                 "Assignment Rule order: Branch → Service → Language → Round Robin",
-                "Fallback: Unassigned Central Queue + Cliq alert to supervisor",
+                "Fallback: Unassigned Central Queue + supervisor alert. After-hours leads wait for the next working slot.",
+                "Ad forms must carry Branch + Service + Language. Missing values go to the queue.",
                 "Workflow on Lead Create: Task “First call”, Due = Now + 5 minutes",
                 "Workflow: if still New after due → escalate Branch Manager + SLA Breach tag",
                 "Sharing: agents see assigned leads only; managers see branch",
@@ -92,10 +93,10 @@ export default function FlowsPage() {
               animated={<HisSyncAnimatedFlow />}
               steps={[
                 "Custom module: Appointments (Request ID, HIS Appt ID, Status, Branch, Service, Doctor, Slot)",
-                "Statuses: Booked, Confirmed, Cancelled, No-Show, Rescheduled, Completed",
+                "Statuses: Booked, Confirmed, Rejected, Cancelled, No-Show, Rescheduled, Completed",
                 "CRM → HIS: appointment REQUEST only (no diagnosis/Rx/labs)",
                 "HIS → CRM: MRN, status changes, visit completed dates",
-                "Middleware for auth, retry, mapping, Integration Errors module + Cliq",
+                "Middleware for auth, retry, mapping, Integration Errors module. Confirm HIS push or polling. Cliq only if added to the BRD.",
                 "Sandbox test: book / confirm / cancel / no-show / rebook / repeat patient",
               ]}
             />
@@ -108,10 +109,11 @@ export default function FlowsPage() {
               chart={diagrams.reminder}
               animated={<ReminderAnimatedFlow />}
               steps={[
-                "Trigger when Appointment Status = Confirmed",
-                "Schedule action at Appointment Datetime − 24 hours → WA + SMS templates AR/EN",
-                "Schedule action at Appointment Datetime − 2 hours → WA + SMS",
-                "Log each send as CRM activity; mark Reminder_24h / Reminder_2h checkboxes",
+                "CRM enrols Marketing Automation when Appointment Status = Confirmed",
+                "Check consent / opt-out before WhatsApp or SMS",
+                "MA sends T-24h and T-2h, or skips a reminder if the slot is too soon",
+                "Cancel pending reminders if the appointment is cancelled or moved",
+                "Add a call-center reminder task when the questionnaire requires a call",
                 "On No-Show status from HIS → enroll No-Show rebook journey in MA",
               ]}
             />
@@ -154,12 +156,12 @@ export default function FlowsPage() {
               zohoWhere="CRM Plus suite"
               chart={diagrams.systemArchitecture}
               steps={[
-                "Enable CRM, MA, Desk, SalesIQ, Social, Projects, Analytics, Cliq",
-                "LeadChain for Meta/Google/TikTok/Snap/LinkedIn (no Excel)",
-                "SalesIQ AR/EN chatbot creates CRM leads + optional appt intent",
+                "Enable BRD apps: CRM, MA, Desk, SalesIQ, Social, Projects, Analytics. Cliq only after BRD add.",
+                "LeadChain for Meta, Google Lead Forms, TikTok, Snapchat, LinkedIn. X needs a separate capture method.",
+                "SalesIQ AR/EN chatbot creates CRM leads and checks HIS availability via middleware",
                 "Zoho Projects replaces Asana for Marketing / IT / Ops",
-                "Analytics dashboards: CEO, Branch, Marketing, CC, Appointments, ROI, Support",
-                "Snapchat publishing stays native — leads still via LeadChain",
+                "Analytics reads CRM, Desk, MA, Social, call/app/web/WhatsApp records in CRM, HIS non-clinical aggregates, and ad spend",
+                "Snapchat publishing is available in Zoho Social Standard+. Snapchat leads still enter via LeadChain.",
               ]}
             />
 
@@ -168,14 +170,14 @@ export default function FlowsPage() {
               title="8. Website, app, WhatsApp, and call center"
               purpose="Every remaining questionnaire channel enters CRM Plus, then follows assignment and HIS rules."
               zohoWhere="LeadChain · Middleware · WhatsApp AI · Grandstream · SalesIQ"
-              chart={diagrams.systemArchitecture}
+              chart={diagrams.bookingFlow}
               steps={[
-                "Website / landing forms send lead + UTM + consent + abandoned form to CRM",
-                "Mobile app sends leads, appointment requests, and abandoned bookings via middleware",
-                "WhatsApp inbound creates or updates the Lead and stores conversation ID",
-                "Grandstream click-to-call, call log, recording URL, and missed-call Lead/Task",
-                "SalesIQ AR/EN chat creates a CRM lead and can hand over to a live agent",
-                "Call-center reminder task if the patient does not confirm before the visit",
+                "Patient selects Branch + Service + Doctor on website, app, or WhatsApp",
+                "CRM creates the Lead, middleware checks HIS availability, HIS confirms or rejects",
+                "Confirmation, reminders, cancel, and rebook sync back to CRM and the app",
+                "WhatsApp booking, bot-to-agent handover, and conversation history stay linked to the Lead/Contact",
+                "Grandstream click-to-call, logs, recordings, missed calls, call SLA, and Desk tickets",
+                "Abandoned booking / form starts a follow-up journey",
               ]}
             />
           </div>

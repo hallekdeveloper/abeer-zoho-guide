@@ -48,7 +48,7 @@ export function LeadJourneyVisual() {
 
 export function ArchitectureVisual() {
   const channels = [
-    "Meta / Google / TikTok / Snap / LinkedIn",
+    "Meta / Google / TikTok / Snapchat / LinkedIn",
     "Website & Landing pages",
     "Mobile App",
     "WhatsApp AI",
@@ -152,7 +152,7 @@ export function AssignmentVisual() {
       </div>
       <div className="mt-4 flex flex-wrap gap-3 text-sm">
         <div className="flow-node danger">
-          No match → Unassigned queue + Cliq alert
+          No match → Unassigned queue + supervisor alert
         </div>
         <div className="flow-node">
           Task created: First call due = Created + 5 minutes
@@ -287,7 +287,7 @@ export function RoadmapVisual() {
       <div className="eyebrow">BRD timeline</div>
       <h3 className="mt-1 mb-2 text-2xl">Implementation phases</h3>
       <p className="mb-6 text-sm text-[var(--ink-soft)]">
-        ≈ 19 weeks full plan · Go live in waves for early value
+        BRD phases 0–11 · about 19 weeks · dates agreed at kickoff
       </p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {phases.map((ph) => (

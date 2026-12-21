@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/SiteChrome";
+import { brdTextIssues, socialSupportMatrix } from "@/data/content";
 import {
   clientInputsNeeded,
   openConfirmations,
@@ -64,6 +65,27 @@ export default function RequirementsPage() {
             </ul>
           </div>
 
+          <div className="card">
+            <h2 className="text-2xl">Zoho Social support matrix (Q13.8)</h2>
+            <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
+              {socialSupportMatrix.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="card">
+            <h2 className="text-2xl">Issues in the BRD text</h2>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              These stay as open notes. The BRD is not rewritten until Hallek and the client correct it.
+            </p>
+            <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
+              {brdTextIssues.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </div>
+
           <div>
             <h2 className="mb-4 text-2xl">Must confirm with the client first</h2>
             <div className="space-y-3">
@@ -89,7 +111,7 @@ export default function RequirementsPage() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <article className="card">
-              <h2 className="text-xl">Still needed from the client</h2>
+              <h2 className="text-xl">Open questions and dependencies</h2>
               <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
                 {clientInputsNeeded.map((x) => (
                   <li key={x}>• {x}</li>

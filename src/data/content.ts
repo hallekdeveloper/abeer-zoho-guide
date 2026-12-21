@@ -8,7 +8,7 @@ export const brand = {
 
 export const stats = [
   { label: "Branches", value: "28" },
-  { label: "CRM Plus apps", value: "10+" },
+  { label: "BRD apps", value: "7" },
   { label: "Integrations", value: "7+" },
   { label: "Users (phase 1)", value: "30–50" },
 ];
@@ -49,7 +49,8 @@ export const hardRules = [
   },
   {
     title: "Lead → Contact",
-    detail: "When HIS confirms appointment OR MRN is created after first visit.",
+    detail:
+      "Proposed rule: convert when HIS confirms OR MRN is created. After convert, visit and no-show live on Appointment + Contact. Client sign-off is REQ-05 because Q2.7 still says convert after Qualified.",
   },
   {
     title: "PDPL / health segments",
@@ -89,7 +90,7 @@ export const apps = [
       "Branch / service / language assignment",
       "Duplicate check (Mobile + National ID + MRN)",
       "Appointment request tracking → HIS",
-      "5-min first-contact SLA + Cliq alerts",
+      "5-min first-contact SLA + supervisor alerts",
     ],
   },
   {
@@ -111,7 +112,7 @@ export const apps = [
     bullets: [
       "Tickets by branch + category + service",
       "SLA & escalation rules",
-      "CSAT after close (Survey)",
+      "Desk CSAT after close",
       "Linked to CRM patient records",
       "Channels: email, chat, WA, call, web",
     ],
@@ -129,24 +130,14 @@ export const apps = [
     ],
   },
   {
-    name: "Zoho Campaigns",
-    role: "CRM Plus · Email blasts",
-    owner: "Marketing",
-    bullets: [
-      "Email campaigns & templates",
-      "Lists synced from CRM Contacts",
-      "Use with MA for full journey coverage",
-    ],
-  },
-  {
     name: "Zoho Social",
     role: "CRM Plus · Social publishing & inbox",
     owner: "Social Media",
     bullets: [
       "Post scheduling & approvals",
-      "Supported networks (FB, IG, LinkedIn, X…)",
+      "Facebook, Instagram, LinkedIn, X, TikTok, Snapchat, YouTube, GBP, Threads, Pinterest",
       "Branch page tracking",
-      "Snapchat: native publish; leads via LeadChain",
+      "Snapchat publishing on Zoho Social Standard+; leads via LeadChain",
       "Performance reports",
     ],
   },
@@ -175,13 +166,13 @@ export const apps = [
     ],
   },
   {
-    name: "Zoho Survey + Cliq",
-    role: "CRM Plus · Feedback & alerts",
+    name: "Zoho Cliq",
+    role: "Questionnaire only · not in BRD table",
     owner: "Support + Ops",
     bullets: [
-      "CSAT / post-visit surveys",
-      "Cliq: SLA breach, unassigned, HIS errors",
-      "Internal team collaboration",
+      "Q20.10 asks for Cliq notifications",
+      "Add Cliq to the BRD before signature",
+      "SLA breach, unassigned, HIS error alerts",
     ],
   },
 ];
@@ -194,10 +185,16 @@ export const integrations = [
     method: "REST API + middleware",
   },
   {
-    system: "Meta / Google / TikTok / Snap / LinkedIn",
+    system: "Meta / Google / TikTok / Snapchat / LinkedIn",
     direction: "In → CRM",
     data: "Lead Ads + UTM",
     method: "Zoho LeadChain",
+  },
+  {
+    system: "X",
+    direction: "In → CRM",
+    data: "Leads",
+    method: "Not LeadChain — capture method to confirm",
   },
   {
     system: "Website / Landing pages",
@@ -209,7 +206,7 @@ export const integrations = [
     system: "Mobile App",
     direction: "Bi-directional",
     data: "Leads, appt requests, confirmations, push",
-    method: "Client APIs + CRM Functions",
+    method: "Client APIs + middleware (app never stores Zoho tokens)",
   },
   {
     system: "Grandstream / AI Call Center",
@@ -253,31 +250,34 @@ export const lostReasons = [
   "Service not available at branch",
 ];
 
-export const waves = [
-  {
-    id: "wave-a",
-    name: "Wave A — Foundation",
-    tag: "Quick wins",
-    color: "teal",
-    summary: "CRM org, pipeline, assignment, LeadChain + website forms",
-    phases: ["0 Prerequisites", "1 Zoho CRM", "Lead capture start"],
-  },
-  {
-    id: "wave-b",
-    name: "Wave B — Patient loop",
-    tag: "Critical",
-    color: "gold",
-    summary: "HIS C-Med sync, reminders, call center CTI, WhatsApp/SMS",
-    phases: ["2 Integrations hub"],
-  },
-  {
-    id: "wave-c",
-    name: "Wave C — Experience & growth",
-    tag: "Advanced",
-    color: "ink",
-    summary: "Desk, SalesIQ, MA journeys, Social, Projects, Analytics, migration, go-live",
-    phases: ["3–11 Desk → Go-Live"],
-  },
+export const officialTimeline =
+  "Client-facing plan = BRD phases 0–11, about 19 weeks. Calendar dates are agreed at kickoff. Questionnaire 2–4 weeks is not the BRD timeline.";
+
+export const brdTextIssues = [
+  "Terms §2 says the BRD is for use across four CRs, while Out of Scope excludes sister companies, branches, or other commercial registrations.",
+  "Support is written as “thirty (90) calendar days”. The words and the number disagree. This guide uses 90 days.",
+  "Client name, CR number, address, Issued To, and the UAT Period field are blank in the working BRD.",
+  "Phase 11 is titled Testing & UAT, but its content is go-live and support. Phase 3 has the typo “onfigure”.",
+  "Questionnaire expects 2–4 weeks and a June / mid-July 2026 go-live. The BRD is about 19 weeks. Calendar dates are agreed at kickoff.",
+];
+
+export const socialSupportMatrix = [
+  "Publishing: Facebook, Instagram, LinkedIn, X, TikTok, Snapchat, YouTube, Google Business Profile, Threads, Pinterest.",
+  "Inbox: Facebook, Instagram, LinkedIn, X, Google Business Profile, YouTube, TikTok, WhatsApp, Threads. Snapchat and Pinterest are not in the Zoho Social inbox list.",
+  "Reports: Facebook, Instagram, LinkedIn, X, YouTube, TikTok, Google Business Profile, Pinterest, Threads. Snapchat reports are not supported.",
+  "Snapchat publishing (Stories and Spotlight) is on Zoho Social Standard and above. Snapchat lead ads still enter CRM via LeadChain.",
+];
+
+export const brdControls = [
+  "Only written BRD scope counts. Any extra work needs a signed Change Request with cost and time.",
+  "Client replies to formal requests within 5 business days. Client delay extends the timeline by the same period.",
+  "UAT Success Criteria must be approved by both parties before UAT starts.",
+  "UAT is 14 calendar days. The project is accepted if the client approves in writing, the period ends with no material feedback, or the client starts using the system.",
+  "Training: one remote session per BRD app, 1–2 hours, then a signed Training Completion Record.",
+  "Up to 2 on-site visits in Riyadh. Extra visits, or visits outside Riyadh, are SAR 500 per day.",
+  "After handover the client changes admin passwords and reviews permissions.",
+  "Support is 90 calendar days of in-scope fixes only. There is no separate 30-day hypercare in the BRD.",
+  "Project Closure Certificate is issued at handover.",
 ];
 
 export const roadmap = [
@@ -362,15 +362,15 @@ export const implementSections: ImplementSection[] = [
     title: "Week 0 — CRM Plus prerequisites",
     intro: "Blockers. Confirm Zoho CRM Plus suite access before any config.",
     steps: [
-      "Confirm requirements first: walk /requirements with the client and close REQ-01 to REQ-17",
-      "Confirm Zoho CRM Plus org + data center; enable CRM, MA, Campaigns, Desk, SalesIQ, Social, Projects, Analytics, Survey, Cliq",
+      "Confirm requirements first: walk /requirements with the client and close REQ-01 to REQ-22",
+      "Confirm Zoho CRM Plus org + data center approved by client IT; enable BRD apps: CRM, MA, Desk, SalesIQ, Social, Projects, Analytics. Cliq only after BRD add.",
       "Create admins: Hallek + Digital Director + IT Manager",
       "Enable Audit Log, field encryption, export restrictions",
       "Timezone Asia/Riyadh · Currency SAR · Languages AR + EN",
       "Collect 28-branch master list (code, city, type, languages)",
       "Collect service catalog per branch + 30–50 user list with roles",
       "Collect API docs/sandbox: C-Med, App, Website, CC, WhatsApp AI, SMS",
-      "Ad account admin for Meta/Google/TikTok/Snap/LinkedIn (LeadChain)",
+      "Ad account admin for Meta/Google/TikTok/Snapchat/LinkedIn (LeadChain). Confirm X capture method separately.",
       "Security workshop: PHI boundary, National ID masking, export approval, PDPL consent wording",
       "Confirm Payments 1+2 (50%) received before full-scale Zoho build",
     ],
@@ -380,16 +380,16 @@ export const implementSections: ImplementSection[] = [
     title: "Phase 1 — Zoho CRM foundation",
     intro: "Build the operational heart of the solution first.",
     steps: [
-      "Roles: Admin, VP Read-Only, Branch Manager, Call Center Agent, Marketing, Operations, Support",
+      "Roles: Admin, VP Read-Only, Branch Manager, Call Center Agent, Marketing, Operations, Support, Business Development",
       "Create Branches (territories or custom module) for all 28 locations",
       "Map users to home branch; sharing: agents = assigned only; managers = branch; VP = all",
       "Lead fields: Mobile, National ID, Branch, Service, Language, UTM/Campaign, Lost Reason, Consent flags",
       "Contact fields: MRN read-only, Segment, Last Visit, Inactive formula (6 months)",
-      "Custom module Appointments: status Booked/Confirmed/Cancelled/No-Show/Rescheduled/Completed",
+      "Custom module Appointments: status Booked/Confirmed/Rejected/Cancelled/No-Show/Rescheduled/Completed",
       "Pipeline stages: New → Contacted → Qualified → Appointment Booked → Visited → Converted (+ terminals)",
       "Blueprint: Lost Reason required; Branch+Service before Qualified",
       "Duplicate rules: Mobile + National ID (+ MRN on Contacts)",
-      "Assignment: Branch + Service + Language → round-robin; fallback Unassigned queue + Cliq",
+      "Assignment: Branch + Service + Language → round-robin inside working hours; fallback Unassigned queue + supervisor alert. Cliq only if added to the BRD.",
       "Workflow: Lead created → First Contact Due = Now+5m + Task + notify",
       "Workflow: SLA breach escalate to Branch Manager",
       "Reports: leads by source/branch, SLA breach, funnel, lost reasons, agent response",
@@ -400,7 +400,7 @@ export const implementSections: ImplementSection[] = [
     title: "Lead capture — kill Excel",
     intro: "Automate every digital source into CRM within minutes.",
     steps: [
-      "Install LeadChain; connect Meta, Google Lead Forms, TikTok, Snapchat, LinkedIn",
+      "Install LeadChain; connect Meta, Google Lead Forms, TikTok, Snapchat, LinkedIn. X is not a LeadChain source.",
       "Map ad form fields → CRM; force Branch + Service + Language on every form",
       "Test 1 lead per channel → assignment fires < 1 minute",
       "Website/landing: CRM webforms or webhook Deluge createLeadFromWeb",
@@ -416,11 +416,11 @@ export const implementSections: ImplementSection[] = [
     steps: [
       "Workshop with C-Med vendor: patient search, appt request, status, cancel/rebook, visit close",
       "Signed field-mapping sheet (IT + Hallek)",
-      "Build middleware (Zoho Flow / cloud function) for retry, secrets, logging",
+      "Agree middleware owner: Hallek or C-Med vendor. Middleware handles auth, retry, secrets, logging. Not a BRD-named Zoho product.",
       "CRM → HIS: appointment REQUEST only",
       "HIS → CRM: MRN, appointment status, visit completed dates",
       "On Confirmed or MRN created: convert Lead → Contact; set MRN read-only",
-      "Integration Errors module + Cliq alerts",
+      "Integration Errors module + supervisor alerts. Cliq only if added to the BRD.",
       "Sandbox matrix: book / confirm / cancel / no-show / rebook / repeat patient",
     ],
   },
@@ -434,7 +434,7 @@ export const implementSections: ImplementSection[] = [
       "WhatsApp AI: templates AR/EN for reminders, rebook, reactivation, promo",
       "Inbound WA → create/update Lead; opt-out stops marketing",
       "SMS gateway Deluge sendSMS for transactional reminders",
-      "Reminders: 24h + 2h before appointment (SMS + WhatsApp; email non-urgent)",
+      "CRM enrols MA on HIS confirm. MA sends 24h + 2h reminders by branch/service (SMS + WhatsApp; email non-urgent; call-center task if needed)",
       "App push via middleware for campaign/reminder events",
     ],
   },
@@ -447,7 +447,7 @@ export const implementSections: ImplementSection[] = [
       "Assign tickets by Branch + Category + Service; SLA + escalation",
       "CSAT on close; sync contacts with CRM",
       "SalesIQ on website + mobile WebView",
-      "AR + EN bots: FAQ → qualify → CRM lead → optional HIS availability → handover",
+      "AR + EN bots: FAQ → qualify → CRM lead → HIS availability via middleware (Q11.8) → handover. Hallek writes scripts from client FAQs.",
       "Offline form + business hours",
     ],
   },
@@ -459,7 +459,7 @@ export const implementSections: ImplementSection[] = [
       "MA segments: Inactive 6m, no-show, VIP, branch audiences (chronic only after DPO/legal OK)",
       "Journeys: No-Show rebook, Inactive reactivation, Post-visit, Health awareness",
       "Campaign approval: Marketing Manager + Department Head",
-      "Zoho Social: connect supported networks; Snapchat publishing stays native (not Zoho Social)",
+      "Zoho Social publishing: Facebook, Instagram, LinkedIn, X, TikTok, Snapchat, YouTube, GBP, Threads, Pinterest. Inbox: Facebook, Instagram, LinkedIn, X, TikTok, YouTube, GBP, Threads. Snapchat inbox and reports are not supported. Pinterest has reports, no inbox.",
       "Post scheduling + approval workflow; branch pages where separate",
       "Projects templates: Campaign brief→creative→approve→publish; IT CR; Ops checklist",
       "Migrate open Asana tasks once; freeze Asana on cutover",
@@ -472,11 +472,13 @@ export const implementSections: ImplementSection[] = [
     steps: [
       "Dashboards: CEO, Management, Branch, Marketing, Conversion, CC, Appt, Reactivation, ROI, Social, Support",
       "KPIs: leads, conversion, CPA, ROAS, show rate, retention, answer rate, ROI",
-      "Client fills Hallek CSV templates (cleansing is client-owned per BRD)",
+      "Client fills Hallek CSV templates. Cleansing is client-owned per BRD, even though the questionnaire asked for cleaning. Duplicate check on import stays in scope.",
+      "Import ready files: leads, non-clinical patients, campaign lists, support history, social/contact data where provided",
       "Trial import 100 → full import; Branch Manager sign-off",
-      "Training AR+EN recorded per app; UAT 14 calendar days from Readiness Notice (BRD)",
-      "UAT scripts (25): Meta→assign→call→HIS→reminders; missed call; chatbot; branch filter; clinical block; opt-out; export deny",
-      "Go-live: freeze Excel; enable prod connectors; 30-day hypercare + 90-day in-scope support; Closure Certificate",
+      "Training: one remote session per BRD app, 1–2 hours, AR+EN, recorded, then Training Completion Record",
+      "Approve UAT Success Criteria, then UAT 14 calendar days from Readiness Notice",
+      "UAT scripts: Meta→assign→call→HIS→reminders; missed call; chatbot; branch filter; clinical block; opt-out; export deny",
+      "Go-live: freeze Excel; enable prod connectors; 90-day in-scope support; Closure Certificate",
     ],
   },
 ];

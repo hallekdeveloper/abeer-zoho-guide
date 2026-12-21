@@ -7,15 +7,12 @@ export const crmPlusIntro = {
   enableApps: [
     "Zoho CRM",
     "Zoho Marketing Automation",
-    "Zoho Campaigns",
     "Zoho Desk",
     "Zoho SalesIQ",
     "Zoho Social",
     "Zoho Projects",
     "Zoho Analytics",
-    "Zoho Survey",
-    "Zoho Cliq",
-    "Zoho WorkDrive (docs/SOPs)",
+    "Zoho Cliq — questionnaire Q20.10; add to BRD before signature",
   ],
 };
 
@@ -27,8 +24,8 @@ export const crmPlusPillars = [
   },
   {
     pillar: "Marketing",
-    apps: ["Marketing Automation", "Campaigns", "Social", "Survey"],
-    job: "Reminders, reactivation journeys, social posts, CSAT surveys",
+    apps: ["Marketing Automation", "Social"],
+    job: "Reminders, reactivation journeys, social posts. Desk CSAT covers ticket surveys.",
   },
   {
     pillar: "Support",
@@ -42,15 +39,15 @@ export const crmPlusPillars = [
   },
   {
     pillar: "Team",
-    apps: ["Projects", "WorkDrive", "Cliq"],
-    job: "Replace Asana; store SOPs; SLA / integration alerts",
+    apps: ["Projects", "Cliq"],
+    job: "Replace Asana; SLA / integration alerts. Cliq is pending BRD add.",
   },
 ];
 
 export const externalSystems = [
   {
     name: "HIS C-Med",
-    what: "Hospital Information System (Calmove) — clinical + confirmed appointments + MRN",
+    what: "Hospital Information System C-Med — clinical + confirmed appointments + MRN",
     zohoLink: "Middleware ↔ CRM Appointments / Contacts (non-clinical only)",
   },
   {
@@ -74,9 +71,9 @@ export const externalSystems = [
     zohoLink: "Webforms / middleware → CRM (never store Zoho OAuth in app)",
   },
   {
-    name: "Meta / Google / TikTok / Snap / LinkedIn",
-    what: "Paid lead ads",
-    zohoLink: "LeadChain → CRM Leads (kill Excel download)",
+    name: "Meta / Google / TikTok / Snapchat / LinkedIn",
+    what: "Paid lead ads. X is a lead source but is not a LeadChain platform.",
+    zohoLink: "LeadChain → CRM for Meta, Google Lead Forms, TikTok, Snapchat, LinkedIn. X needs a separate capture method.",
   },
 ];
 
@@ -85,38 +82,38 @@ export const e2eFlowSteps = [
   "CRM assigns by Branch + Service + Language → 5-minute First Call task",
   "Agent qualifies in CRM → Appointment Request record",
   "Middleware pushes request to C-Med HIS → HIS confirms",
-  "CRM updates status + MRN; Lead converts to Contact (Patient)",
-  "Marketing Automation sends 24h + 2h reminders (WhatsApp / SMS)",
-  "Issues → Zoho Desk ticket linked to CRM Contact + CSAT (Survey)",
+  "CRM updates status; on HIS Confirmed or MRN, Lead converts to Contact (Patient)",
+  "CRM enrols Marketing Automation; MA sends 24h + 2h reminders (WhatsApp / SMS / call task)",
+  "Issues → Zoho Desk ticket linked to CRM Contact + Desk CSAT",
   "Inactive 6 months → MA reactivation journey",
-  "Internal work in Zoho Projects; leadership views Zoho Analytics; alerts in Cliq",
+  "Internal work in Zoho Projects; leadership views Zoho Analytics. Cliq alerts only if Cliq is added to the BRD.",
 ];
 
 export const releaseMap = [
   {
-    release: "R1 — Lead-to-Patient Core",
-    crmPlus: "CRM + Cliq",
-    external: "HIS C-Med, Grandstream, website/app booking",
+    release: "BRD Phase 0–1 — Prerequisites + Zoho CRM",
+    crmPlus: "CRM",
+    external: "Branch, user, and service lists",
   },
   {
-    release: "R2 — Acquisition & Support",
-    crmPlus: "CRM + SalesIQ + Desk",
-    external: "Lead ads (LeadChain), WhatsApp AI",
+    release: "BRD Phase 2 — Integrations",
+    crmPlus: "CRM",
+    external: "HIS C-Med, website/app, Grandstream, WhatsApp AI, SMS, lead ads",
   },
   {
-    release: "R3 — Engagement & Social",
-    crmPlus: "Marketing Automation + Campaigns + Social + CRM",
-    external: "SMS provider",
+    release: "BRD Phase 3–4 — Desk + SalesIQ",
+    crmPlus: "Desk + SalesIQ",
+    external: "Support channels and website/app chat",
   },
   {
-    release: "R4 — Work & Analytics",
-    crmPlus: "Projects + Analytics",
-    external: "Ad-spend / HIS aggregates (approved)",
+    release: "BRD Phase 5–6 — Marketing Automation + Social",
+    crmPlus: "Marketing Automation + Social",
+    external: "SMS / WhatsApp reminders and social accounts",
   },
   {
-    release: "Final — Cutover",
-    crmPlus: "All enabled CRM Plus apps",
-    external: "Migration, training, UAT, go-live",
+    release: "BRD Phase 7–11 — Projects, Analytics, migration, UAT, go-live",
+    crmPlus: "Projects + Analytics + all BRD apps",
+    external: "Ready client data, training, UAT, handover",
   },
 ];
 
@@ -130,7 +127,7 @@ export const microByApp: {
     suite: "CRM Plus · Sales",
     micro: [
       "Enable CRM in CRM Plus dashboard",
-      "Roles: Admin, VP RO, Branch Manager, CC Agent, Marketing, Operations, Support",
+      "Roles: Admin, VP RO, Branch Manager, CC Agent, Marketing, Operations, Support, Business Development",
       "Custom module Branches — import 28 locations",
       "Lead fields: Mobile, National_ID, Preferred_Branch, Service_Interest, Preferred_Language, UTM_*, Lost_Reason, Consent_*, First_Contact_Due, SLA_Breached",
       "Contact fields: MRN (RO), HIS_Patient_ID (RO), Patient_Segment, Last_Visit_Date, Inactive_Patient (180 days)",
@@ -148,7 +145,7 @@ export const microByApp: {
     micro: [
       "Embed on website + mobile WebView",
       "AR bot + EN bot: FAQ → qualify → create CRM Lead",
-      "Optional appointment intent → HIS availability via middleware",
+      "Appointment intent → HIS availability via middleware (Q11.8 = Yes)",
       "Handover to live agent by language / branch",
       "Offline form + KSA business hours",
       "Reports: chat volume, containment, handover rate",
@@ -159,11 +156,11 @@ export const microByApp: {
     suite: "CRM Plus · Support",
     micro: [
       "Departments: Appointment, Billing, Complaints, Service Info, Feedback",
-      "Channels: email, web, chat, WhatsApp, call",
+      "Channels: email, web, chat, WhatsApp, call, social",
       "Assign by Branch + Category + Service (use Branch field — not 28 departments)",
       "SLA + escalate Branch Manager → AVP",
       "Sync Contact with CRM; related list on patient",
-      "CSAT / Survey on ticket close",
+      "Desk built-in CSAT on ticket close",
       "Grandstream missed/escalated calls → Desk ticket when needed",
     ],
   },
@@ -173,23 +170,27 @@ export const microByApp: {
     micro: [
       "Sync module = Contacts (set once — hard to change)",
       "Segments: Inactive 6m, No-Show, VIP, branch (chronic only after legal OK)",
-      "Journey: Confirmed appointment → 24h + 2h reminders",
+      "Journey: Confirmed appointment → 24h + 2h reminders, filtered by branch / service / doctor / segment",
+      "Journey: Abandoned booking / form follow-up",
+      "Journey: New-lead nurture by email, WhatsApp, and SMS when Marketing owns follow-up",
+      "Push confirmations, reminders, and offers to the mobile app via middleware",
       "Journey: No-Show rebook",
       "Journey: Inactive reactivation WA→SMS→Email→Call task",
       "Journey: Post-visit / health awareness",
       "Campaign approval: Marketing Manager → Department Head",
-      "Use Campaigns app for simple email blasts if needed",
+      "Email campaigns run in Marketing Automation. Zoho Campaigns is not in the BRD.",
     ],
   },
   {
     app: "Zoho Social",
     suite: "CRM Plus · Marketing",
     micro: [
-      "Connect supported accounts (FB, IG, LinkedIn, X, GBP, etc.)",
+      "Connect Facebook, Instagram, LinkedIn, X, TikTok, Snapchat, YouTube, Google Business Profile, Threads, Pinterest",
       "Post scheduling + approval workflow",
-      "Inbox where platform supports it",
+      "Inbox: Facebook, Instagram, LinkedIn, X, TikTok, YouTube, GBP, Threads. Snapchat and Pinterest have no inbox.",
+      "Reports: all listed publishing channels except Snapchat",
       "Branch pages when separately managed",
-      "Snapchat publishing = native app; leads still via LeadChain → CRM",
+      "Snapchat publishing is available in Zoho Social on Standard and above. Snapchat leads still enter CRM via LeadChain.",
     ],
   },
   {
@@ -206,7 +207,7 @@ export const microByApp: {
     app: "Zoho Analytics",
     suite: "CRM Plus · Analytics",
     micro: [
-      "Connect CRM (+ Desk / MA / Social)",
+      "Connect CRM, Desk, MA, Social, HIS non-clinical aggregates, ad spend, and call / app / website / WhatsApp records already stored in CRM",
       "Dashboards: CEO, Management, Branch, Marketing, Conversion, CC, Appt, Reactivation, ROI, Social, Support",
       "KPIs: leads, conversion, CPA, ROAS, show rate, retention, answer rate",
       "Role access: CEO/VP all; Branch Manager own branch",
@@ -214,12 +215,12 @@ export const microByApp: {
     ],
   },
   {
-    app: "Zoho Survey + Cliq",
-    suite: "CRM Plus · Marketing / Communication",
+    app: "Zoho Cliq",
+    suite: "Questionnaire Q20.10 · pending BRD add",
     micro: [
-      "Survey: post-ticket CSAT + optional post-visit feedback",
-      "Cliq channels: #sla-breach #unassigned-leads #integrations",
-      "Wire workflows to post Cliq messages on SLA / HIS errors",
+      "Cliq is requested in the questionnaire and is not in the BRD scope table",
+      "Add Cliq to the BRD before signature, or drop internal Cliq alerts",
+      "If approved: #sla-breach #unassigned-leads #integrations",
     ],
   },
 ];

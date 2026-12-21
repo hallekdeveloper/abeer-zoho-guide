@@ -21,9 +21,9 @@ export default function ArchitecturePage() {
             chart={diagrams.systemArchitecture}
             steps={[
               "Do not replace HIS with CRM",
-              "All paid social leads enter via LeadChain into CRM",
+              "LeadChain captures Meta, Google Lead Forms, TikTok, Snapchat, and LinkedIn. X needs a separate method.",
               "App/Website push leads and appointment requests into CRM",
-              "CRM pushes appointment requests to HIS; HIS confirms back",
+              "CRM pushes appointment requests through middleware to HIS; HIS confirms back",
               "Analytics reads CRM/Desk/MA (+ HIS non-clinical aggregates only)",
             ]}
           />

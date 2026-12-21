@@ -54,7 +54,15 @@ export function SiteFooter() {
           <strong className="text-[var(--ink)]">Hallek Technologies</strong> ·
           Al Abeer · Zoho CRM Plus complete solution guide
         </span>
-        <span>BRD · Questionnaire · Requirements · Tasks</span>
+        <span>
+          <Link href="/requirements" className="underline">
+            BRD + Questionnaire requirements
+          </Link>
+          {" · "}
+          <Link href="/plan" className="underline">
+            Tasks
+          </Link>
+        </span>
       </div>
     </footer>
   );

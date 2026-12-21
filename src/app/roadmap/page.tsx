@@ -1,17 +1,28 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/SiteChrome";
-import { paymentNote, payments, roadmap, waves } from "@/data/content";
+import {
+  brdControls,
+  officialTimeline,
+  paymentNote,
+  payments,
+  roadmap,
+} from "@/data/content";
 
 export default function RoadmapPage() {
   return (
     <>
       <PageHeader
         title="Roadmap"
-        description="BRD phases ≈ 19 weeks. Go live in waves: CRM+leads first, then HIS/CTI, then Desk/MA/Analytics."
+        description="Official client timeline = BRD phases 0–11, about 19 weeks. Calendar dates are agreed at kickoff."
       />
 
       <section className="section">
         <div className="wrap space-y-8">
+          <div className="card">
+            <div className="chip">One timeline</div>
+            <p className="mt-3 text-sm text-[var(--muted)]">{officialTimeline}</p>
+          </div>
+
           <div className="card space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -36,20 +47,6 @@ export default function RoadmapPage() {
                 </div>
               ))}
             </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {waves.map((w, i) => (
-              <div key={w.id} className="card">
-                <div className="chip">
-                  Wave {String.fromCharCode(65 + i)} · {w.tag}
-                </div>
-                <h3 className="mt-3 text-xl">
-                  {w.name.replace(/^Wave [A-C] — /, "")}
-                </h3>
-                <p className="mt-2 text-sm text-[var(--muted)]">{w.summary}</p>
-              </div>
-            ))}
           </div>
 
           <div className="card overflow-x-auto !p-0">
@@ -77,12 +74,21 @@ export default function RoadmapPage() {
             </table>
           </div>
 
+          <div className="card">
+            <h2 className="text-2xl">BRD contract controls</h2>
+            <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
+              {brdControls.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </div>
+
           <div className="flex flex-wrap gap-3">
-            <Link href="/implement" className="btn btn-teal">
-              Open runbook
+            <Link href="/requirements" className="btn btn-teal">
+              Open questions
             </Link>
-            <Link href="/flows" className="btn border border-[var(--border)] bg-white">
-              Review flows
+            <Link href="/implement" className="btn border border-[var(--border)] bg-white">
+              Open runbook
             </Link>
           </div>
         </div>

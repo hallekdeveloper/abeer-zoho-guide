@@ -39,14 +39,16 @@ export const blueprintSpecs: BlueprintSpec[] = [
       "Forces the correct lead path from New → Converted (or Lost). Blocks skipping qualification without Branch + Service. Requires Lost Reason on Lost.",
     mermaid: `flowchart TD
   A[New] -->|TR_Contacted\\nOwner / Agent| B[Contacted]
+  A -->|TR_Lost_New\\nRequire Lost_Reason| G[Lost]
   B -->|TR_Qualify\\nRequire Branch + Service + Language| C[Qualified]
   C -->|TR_Book_Appt\\nRequire Appointment link / HIS request| D[Appointment Booked]
+  D -->|TR_Convert\\nHIS confirmed or MRN| F[Converted to Patient]
   D -->|TR_Visited\\nAfter HIS visit sync| E[Visited]
-  E -->|TR_Convert\\nMRN present or HIS confirmed| F[Converted to Patient]
-  B -->|TR_Lost\\nRequire Lost_Reason| G[Lost]
+  E --> F
+  B -->|TR_Lost\\nRequire Lost_Reason| G
   C -->|TR_Lost\\nRequire Lost_Reason| G
   D -->|TR_NoShow\\nFrom HIS No-Show| H[No-Show]
-  D -->|TR_Cancel\\nRequire Cancel reason / note| I[Cancelled]
+  D -->|TR_Cancel\\nRequire Cancel reason| I[Cancelled]
   H -->|TR_Rebook\\nCreate new Appt request| J[Rebooked]
   I -->|TR_Rebook| J
   J -->|TR_Book_Appt| D
@@ -145,30 +147,30 @@ export const blueprintSpecs: BlueprintSpec[] = [
       },
       {
         from: "Appointment Booked",
+        to: "Converted to Patient",
+        transitionName: "TR_Convert",
+        who: "System / Branch Manager",
+        requiredFields: [],
+        criteria: "HIS Appointment Status = Confirmed OR MRN not empty. Pending client sign-off REQ-05.",
+        afterActions: ["fn_convertLeadOnConfirm", "Start MA reminders"],
+      },
+      {
+        from: "Appointment Booked",
         to: "Visited",
         transitionName: "TR_Visited",
         who: "System (fn_syncAppointmentStatusFromHIS) or Operations",
         requiredFields: [],
-        criteria: "HIS visit completed / Appointment Status = Completed",
-        afterActions: ["Update Last_Visit_Date on Contact after convert"],
+        criteria: "Used only if the client keeps visit on the Lead. After convert, visit lives on Appointment + Contact.",
+        afterActions: ["Update Last_Visit_Date on Contact"],
       },
       {
-        from: "Visited",
-        to: "Converted to Patient",
-        transitionName: "TR_Convert",
-        who: "System / Branch Manager",
-        requiredFields: ["MRN"],
-        criteria: "MRN not empty OR Appointment Status was Confirmed + visit done",
-        afterActions: ["fn_convertLeadOnConfirm", "Enroll post-visit MA journey"],
-      },
-      {
-        from: "Contacted / Qualified",
+        from: "New / Contacted / Qualified",
         to: "Lost",
         transitionName: "TR_Lost",
         who: "Lead Owner",
         requiredFields: ["Lost_Reason"],
-        criteria: "Lost_Reason NOT empty",
-        afterActions: ["Optional nurture list if Consent_WhatsApp true"],
+        criteria: "Lost_Reason NOT empty. New may go Lost for Wrong number before contact.",
+        afterActions: ["Nurture only if consent is true"],
       },
       {
         from: "Appointment Booked",
@@ -184,8 +186,8 @@ export const blueprintSpecs: BlueprintSpec[] = [
         to: "Cancelled",
         transitionName: "TR_Cancel",
         who: "Agent / System",
-        requiredFields: [],
-        criteria: "Appointment cancelled in HIS/CRM",
+        requiredFields: ["Cancel_Reason"],
+        criteria: "Cancel reason required",
         afterActions: ["WF_Appt_Cancelled_Rebook_Task"],
       },
       {
@@ -227,9 +229,9 @@ BEFORE TRANSITION – MANDATORY FIELDS:
 - Lost_Reason
 
 TRANSITION: TR_Convert
-FROM: Visited → TO: Converted to Patient
-BEFORE TRANSITION – MANDATORY FIELDS:
-- MRN
+FROM: Appointment Booked → TO: Converted to Patient
+CRITERIA: HIS Confirmed OR MRN present
+PENDING: client sign-off REQ-05
 `,
   },
   {
@@ -241,11 +243,13 @@ BEFORE TRANSITION – MANDATORY FIELDS:
       "Controls appointment request lifecycle. CRM creates Booked request; HIS confirms; then Completed / Cancelled / No-Show / Rescheduled.",
     mermaid: `flowchart TD
   A[Booked\\nCRM request created] -->|TR_Confirm\\nHIS sync / Operations| B[Confirmed]
-  A -->|TR_Cancel_Early| C[Cancelled]
+  A -->|TR_Reject\\nHIS no slot| R[Rejected]
+  A -->|TR_Cancel\\nRequire Cancel reason| C[Cancelled]
   B -->|TR_Complete\\nHIS visit done| D[Completed]
   B -->|TR_NoShow\\nHIS no-show| E[No-Show]
-  B -->|TR_Cancel| C
+  B -->|TR_Cancel\\nRequire Cancel reason| C
   B -->|TR_Reschedule| F[Rescheduled]
+  R -->|TR_Reschedule| F
   F -->|TR_Confirm| B
   E -->|TR_Reschedule| F
   C -->|TR_Reschedule| F
@@ -272,7 +276,7 @@ BEFORE TRANSITION – MANDATORY FIELDS:
     picklistValues: [
       {
         field: "Status",
-        values: ["Booked", "Confirmed", "Cancelled", "No-Show", "Rescheduled", "Completed"],
+        values: ["Booked", "Confirmed", "Rejected", "Cancelled", "No-Show", "Rescheduled", "Completed"],
       },
       {
         field: "Cancel_Reason",
@@ -294,7 +298,7 @@ BEFORE TRANSITION – MANDATORY FIELDS:
         afterActions: [
           "WF_Appt_Confirmed_Schedule_Reminders",
           "Update related Lead_Status → Appointment Booked",
-          "fn_convertLeadOnConfirm (if policy = confirm converts)",
+          "fn_convertLeadOnConfirm when HIS confirms or MRN exists",
         ],
       },
       {
@@ -304,7 +308,7 @@ BEFORE TRANSITION – MANDATORY FIELDS:
         who: "System (HIS visit close)",
         requiredFields: [],
         criteria: "Visit completed in HIS",
-        afterActions: ["Create Visit_History", "Update Contact.Last_Visit_Date", "Lead → Visited / Convert"],
+        afterActions: ["Create Visit_History", "Update Contact.Last_Visit_Date", "Post-visit MA journey"],
       },
       {
         from: "Confirmed",
@@ -313,7 +317,16 @@ BEFORE TRANSITION – MANDATORY FIELDS:
         who: "System (HIS)",
         requiredFields: [],
         criteria: "HIS status No-Show",
-        afterActions: ["WF_Appt_NoShow_Enroll_MA", "Lead_Status → No-Show"],
+        afterActions: ["WF_Appt_NoShow_Enroll_MA", "No-Show stays on Appointment + Contact after convert"],
+      },
+      {
+        from: "Booked",
+        to: "Rejected",
+        transitionName: "TR_Reject",
+        who: "System (HIS)",
+        requiredFields: [],
+        criteria: "HIS rejects the request or has no slot",
+        afterActions: ["Offer a new slot or cancel with reason"],
       },
       {
         from: "Booked / Confirmed",
@@ -325,7 +338,7 @@ BEFORE TRANSITION – MANDATORY FIELDS:
         afterActions: ["WF_Appt_Cancelled_Rebook_Task"],
       },
       {
-        from: "Confirmed / No-Show / Cancelled",
+        from: "Rejected / Confirmed / No-Show / Cancelled",
         to: "Rescheduled",
         transitionName: "TR_Reschedule",
         who: "Agent",
@@ -341,6 +354,7 @@ PRIMARY FIELD: Status
 STAGES:
 Booked
 Confirmed
+Rejected
 Cancelled
 No-Show
 Rescheduled
@@ -373,16 +387,17 @@ AFTER TR_Confirm RUN:
     mermaid: `flowchart LR
   A[Draft] -->|Submit for approval| B[Pending Marketing Manager]
   B -->|Approve| C[Pending Department Head]
-  B -->|Reject| A
+  B -->|Reject| R[Rejected]
   C -->|Approve| D[Approved]
-  C -->|Reject| A
+  C -->|Reject| R
+  R -->|Revise| A
   D -->|Publish / Send| E[Sent]
 `,
     prerequisites: [
       "Decide system of record for approval: Zoho Projects task (recommended) OR MA campaign approval",
       "If Projects: Template Campaign Delivery exists with cf_approver fields",
       "Roles: Marketing User, Marketing Manager, Department Head",
-      "Cliq/Email notifications enabled",
+          "Email notifications enabled. Cliq only if added to the BRD.",
       "Link field cf_campaign_id to CRM/MA Campaign_ID",
     ],
     requiredFieldsBeforeEnable: [
@@ -433,12 +448,30 @@ AFTER TR_Confirm RUN:
       },
       {
         from: "Pending Marketing Manager",
-        to: "Draft",
+        to: "Rejected",
         transitionName: "TR_MM_Reject",
         who: "Marketing Manager",
         requiredFields: ["cf_rejection_reason"],
         criteria: "Rejection reason required",
         afterActions: ["Notify creator"],
+      },
+      {
+        from: "Pending Department Head",
+        to: "Rejected",
+        transitionName: "TR_DH_Reject",
+        who: "Department Head",
+        requiredFields: ["cf_rejection_reason"],
+        criteria: "Rejection reason required",
+        afterActions: ["Notify creator"],
+      },
+      {
+        from: "Rejected",
+        to: "Draft",
+        transitionName: "TR_Revise",
+        who: "Marketing User",
+        requiredFields: [],
+        criteria: "Creator revises the campaign",
+        afterActions: ["Clear previous approval"],
       },
       {
         from: "Pending Department Head",
@@ -486,8 +519,8 @@ REJECT always requires: cf_rejection_reason
     purpose:
       "Standardize support handling. Force Branch + Category before Solved. Drive SLA and CSAT.",
     mermaid: `flowchart TD
-  A[Open] -->|TR_Acknowledge| B[On Hold]
-  A -->|TR_Work| C[In Progress]
+  A[Open] -->|TR_Acknowledge| C[In Progress]
+  C -->|TR_Hold| B[On Hold]
   B -->|TR_Work| C
   C -->|TR_Escalate\\nSLA breach / complex| D[Escalated]
   D -->|TR_Work| C
@@ -524,11 +557,29 @@ REJECT always requires: cf_rejection_reason
       {
         from: "Open",
         to: "In Progress",
-        transitionName: "TR_Work",
+        transitionName: "TR_Acknowledge",
         who: "Support Agent",
         requiredFields: [],
         criteria: "Agent starts work",
         afterActions: ["First response SLA clock"],
+      },
+      {
+        from: "In Progress",
+        to: "On Hold",
+        transitionName: "TR_Hold",
+        who: "Support Agent",
+        requiredFields: [],
+        criteria: "Waiting on patient or third party",
+        afterActions: ["Pause SLA if policy allows"],
+      },
+      {
+        from: "On Hold",
+        to: "In Progress",
+        transitionName: "TR_Work",
+        who: "Support Agent",
+        requiredFields: [],
+        criteria: "Work resumes",
+        afterActions: ["Resume SLA timer"],
       },
       {
         from: "In Progress",
@@ -556,6 +607,15 @@ REJECT always requires: cf_rejection_reason
         requiredFields: [],
         criteria: "Resolution accepted or auto-close timer",
         afterActions: ["DW_CSAT_On_Close"],
+      },
+      {
+        from: "Solved",
+        to: "In Progress",
+        transitionName: "TR_Reopen",
+        who: "Support Agent / Manager",
+        requiredFields: [],
+        criteria: "Patient reopens or resolution rejected",
+        afterActions: ["Restart work. Keep original ticket."],
       },
     ],
     copyPasteSetup: `BLUEPRINT NAME: BP_Ticket_Support
@@ -591,7 +651,8 @@ AFTER CLOSED:
   A[Open] --> B[In Progress]
   B -->|Submit creative| C[Waiting Approval]
   C -->|Approve| D[Approved]
-  C -->|Reject + reason| B
+  C -->|Reject + reason| R[Rejected]
+  R -->|Revise| B
   D -->|Publish / hand to Social| E[Done]
 `,
     prerequisites: [
@@ -636,7 +697,7 @@ AFTER CLOSED:
       },
       {
         from: "Waiting Approval",
-        to: "In Progress",
+        to: "Rejected",
         transitionName: "TR_Reject_Creative",
         who: "Approver",
         requiredFields: ["cf_rejection_reason"],

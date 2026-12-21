@@ -89,8 +89,8 @@ export const openConfirmations: RequirementItem[] = [
     clientAnswer:
       "Facebook, Instagram, LinkedIn, X, TikTok, Snapchat, YouTube, Google Business Profile, Threads, Pinterest.",
     status: "Confirm with client",
-    coverage:
-      "Connect what Zoho Social supports. Snapchat publishing stays native. Snapchat leads still go to CRM via LeadChain.",
+        coverage:
+      "Publishing is supported for the listed channels, including Snapchat on Standard+. Inbox and reports are limited: Snapchat has neither; Pinterest has reports and no inbox. Snapchat leads still enter CRM via LeadChain.",
     task: "REQ-08",
   },
   {
@@ -129,6 +129,17 @@ export const clientInputsNeeded = [
   "Sample Excel / CSV: leads, non-clinical patients, campaign lists, support history",
   "IT security requirements and consent wording AR + EN",
   "Asana export of open Marketing / IT / Ops work",
+  "HIS webhook vs polling decision",
+  "Desk SLA hours by category and priority",
+  "Record counts to migrate",
+  "Service catalogue and doctor list per branch",
+  "Who writes chatbot scripts: Hallek from client FAQs",
+  "Middleware owner: Hallek or C-Med vendor",
+  "AI call center decision — Grandstream stays unless a Change Request is signed",
+    "Zoho data centre / KSA residency confirmation",
+  "Cliq in BRD, or CRM / email alerts instead",
+  "X lead-capture method",
+  "Post-discharge follow-up: confirm the HIS flag is non-clinical",
 ];
 
 export const outOfScope = [
@@ -139,7 +150,8 @@ export const outOfScope = [
   "Custom development not written in the BRD",
   "Training on apps outside this scope",
   "Verbal requests not written in the BRD or a signed Change Request",
-  "Snapchat publishing inside Zoho Social",
+  "Zoho Campaigns, Zoho Survey, and Zoho WorkDrive — not in the BRD table",
+  "Zoho Cliq until it is added to the BRD",
 ];
 
 export const requirementSections: RequirementSection[] = [
@@ -171,7 +183,8 @@ export const requirementSections: RequirementSection[] = [
         clientNeed: "Same process in every branch?",
         clientAnswer: "Hospitals differ. Clinics differ a little.",
         status: "Confirm with client",
-        coverage: "Confirm hospital vs clinic differences in the requirements workshop.",
+        coverage:
+          "Proposed: one CRM Plus pipeline with Branch_Type = Hospital / Clinic / Dental / Optical. Extra hospital stages only if the client lists them.",
         task: "REQ-04",
       },
       {
@@ -223,7 +236,7 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Lead from ads / web / WhatsApp / call → CRM → assign by service/location → contact in 5 min → HIS booking → visit → follow-up.",
         status: "Covered",
-        coverage: "Flows page + CRM pipeline + HIS + reminders.",
+        coverage: "Flows page + CRM pipeline + HIS + reminders. Cancelled leads require a cancel reason.",
         task: "T-1.4",
       },
       {
@@ -250,7 +263,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Call Center: first contact. Marketing: nurture. Operations: confirmation + reminders.",
         status: "Covered",
-        coverage: "Roles, tasks, and reminder journeys follow this split.",
+        coverage:
+          "Call Center first contact. Marketing nurture journeys by email / WhatsApp / SMS. Operations owns appointment confirmation and reminders.",
         task: "T-1.1",
       },
       {
@@ -268,7 +282,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Book via app / web / call / WhatsApp → reminders → visit → HIS update → CRM follow-up.",
         status: "Covered",
-        coverage: "Contact record, appointment module, reminders, visit history.",
+        coverage:
+          "Existing patient books as a Contact. After HIS visit date/status sync, CRM starts the post-visit follow-up or next-appointment reminder.",
         task: "T-2.3",
       },
       {
@@ -285,9 +300,10 @@ export const requirementSections: RequirementSection[] = [
         id: "Q2.8",
         clientNeed: "When to convert Lead to Patient",
         clientAnswer: "When appointment is confirmed OR MRN is generated in HIS.",
-        status: "Covered",
-        coverage: "Hard rule on Overview and HIS flow.",
-        task: "T-2.2",
+        status: "Confirm with client",
+        coverage:
+          "Proposed rule: convert on HIS confirm OR MRN. After convert, Visited and No-Show live on Appointment + Contact. Sign-off is REQ-05.",
+        task: "REQ-05",
       },
       {
         id: "Q2.9",
@@ -385,7 +401,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Meta, Google, TikTok, Snapchat, X, LinkedIn, website, landing pages, WhatsApp, call center, mobile app.",
         status: "Covered",
-        coverage: "Lead Source picklist includes these channels.",
+        coverage:
+          "Lead Source picklist includes these channels. X is a lead source and is not a LeadChain platform. Capture method is REQ-21.",
         task: "T-2.1",
       },
       {
@@ -394,7 +411,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "All digital sources. Named: Meta, Google, website, landing, WhatsApp, mobile app.",
         status: "Covered",
-        coverage: "LeadChain + webforms + WhatsApp + app middleware. Confirm X lead capture method.",
+        coverage:
+          "LeadChain captures Meta, Google Lead Forms, TikTok, Snapchat, and LinkedIn. Website, WhatsApp, and app use forms / middleware. X needs a separate capture method.",
         task: "T-2.1",
       },
       {
@@ -612,7 +630,8 @@ export const requirementSections: RequirementSection[] = [
         clientNeed: "Reminders",
         clientAnswer: "SMS + WhatsApp + call center. Email non-urgent. 24h + 2h.",
         status: "Covered",
-        coverage: "Reminder flow. Call-center reminder task if no confirm.",
+        coverage:
+          "CRM enrols Marketing Automation. MA sends 24h + 2h WhatsApp/SMS. Call-center reminder task is required when a call is needed.",
         task: "T-5.1",
       },
       {
@@ -645,7 +664,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Leads, appointment requests, abandoned bookings, UTM, abandoned forms. CRM sends confirmations, reminders, offers.",
         status: "Covered",
-        coverage: "Middleware integration. App never stores Zoho tokens.",
+        coverage:
+          "Middleware receives leads, appointment requests, abandoned bookings, UTM, and abandoned forms. CRM pushes confirmations, reminders, and offers back to the app.",
         task: "T-2.3",
       },
       {
@@ -654,7 +674,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Each branch landing page creates a lead. Track submissions and abandoned requests. Book / cancel / rebook syncs with HIS and CRM.",
         status: "Covered",
-        coverage: "Webforms + app middleware + HIS status sync.",
+        coverage:
+          "Booking flow: Branch + Service + Doctor → CRM Lead → middleware HIS availability → confirm/reject → reminders → cancel/rebook sync.",
         task: "T-2.3",
       },
     ],
@@ -687,7 +708,8 @@ export const requirementSections: RequirementSection[] = [
         clientNeed: "Auto assign calls, dashboards, SLA, Desk link",
         clientAnswer: "Yes.",
         status: "Covered",
-        coverage: "Branch assignment, CC dashboards, SLA, Desk ticket from call.",
+        coverage:
+          "Branch assignment, call SLA rule and alert, CC dashboards, and Desk ticket from missed or support calls.",
         task: "T-2.4",
       },
     ],
@@ -712,7 +734,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Link to CRM, create leads, book, remind, campaign, bot-to-agent, history, templates.",
         status: "Covered",
-        coverage: "WhatsApp integration in channels runbook.",
+        coverage:
+          "WhatsApp creates/updates the Lead, books appointments, stores conversation history on Lead/Contact, and hands the bot to a live agent.",
         task: "T-2.5",
       },
     ],
@@ -729,7 +752,7 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Website + mobile chat. FAQ, inquiry, qualify, book. Create CRM lead. Check HIS availability. Handover. AR + EN. Reports. Connect CRM, SalesIQ, WhatsApp, HIS.",
         status: "Covered",
-        coverage: "SalesIQ AR/EN bots + CRM lead + optional HIS availability.",
+        coverage: "SalesIQ AR/EN bots + CRM lead + HIS availability via middleware. Hallek writes scripts from client FAQs.",
         task: "T-4.1",
       },
       {
@@ -754,7 +777,7 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Email, SMS, WhatsApp, push, social, call center. Promo, awareness, reminders, reactivation. Branch, service, doctor based.",
         status: "Covered",
-        coverage: "MA journeys + Campaigns + push middleware.",
+        coverage: "MA journeys, push, social schedule, and call-center campaign tasks.",
         task: "T-5.2",
       },
       {
@@ -771,7 +794,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Track performance, ROI, leads per campaign. Segments: inactive, diabetic/chronic, post-surgery, follow-up, new leads, branch.",
         status: "Confirm with client",
-        coverage: "ROI dashboards. Health segments need legal OK.",
+        coverage:
+          "ROI dashboards. Health segments need legal OK. Post-discharge surgery follow-up needs a non-clinical HIS flag; clinical discharge data stays in HIS.",
         task: "REQ-09",
       },
       {
@@ -797,7 +821,7 @@ export const requirementSections: RequirementSection[] = [
           "Schedule, approve, inbox, reports, branch pages. Networks listed include Snapchat, TikTok, YouTube, Threads, Pinterest.",
         status: "Confirm with client",
         coverage:
-          "Use Zoho Social where supported. Confirm each network. Snapchat publish stays native; leads via LeadChain.",
+          "See the Social support matrix on this page. Publishing covers the listed channels. Inbox and reports do not cover every channel.",
         task: "REQ-08",
       },
       {
@@ -805,7 +829,8 @@ export const requirementSections: RequirementSection[] = [
         clientNeed: "Platform limits",
         clientAnswer: "Client noted that not every network/feature can connect.",
         status: "Confirm with client",
-        coverage: "Hallek will confirm supported Zoho Social accounts in the workshop.",
+        coverage:
+          "Inbox: Facebook, Instagram, LinkedIn, X, TikTok, YouTube, GBP, Threads. Reports exclude Snapchat. Snapchat publishing is supported.",
         task: "REQ-08",
       },
     ],
@@ -865,7 +890,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "CRM, HIS, campaigns, call center, app, website, WhatsApp, social. HIS yes. Real-time ops, daily/weekly management. Role-based access.",
         status: "Covered",
-        coverage: "HIS non-clinical aggregates only. Access by role.",
+        coverage:
+          "Analytics reads CRM, Desk, MA, Social, HIS non-clinical aggregates, ad spend, and call / app / website / WhatsApp records stored in CRM.",
         task: "T-8.1",
       },
     ],
@@ -882,7 +908,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "30–50 users. Admin, Branch Manager, Call Center Agent, Marketing, Operations, VP/EVP read-only.",
         status: "Open input",
-        coverage: "Roles are designed. Named user list is still needed.",
+        coverage:
+          "Roles include Admin, Branch Manager, Call Center, Marketing, Operations, Support, Business Development, and VP/EVP read-only. Named user list is still needed.",
         task: "REQ-10",
       },
       {
@@ -899,7 +926,8 @@ export const requirementSections: RequirementSection[] = [
         clientNeed: "Approvals and audit",
         clientAnswer: "Yes.",
         status: "Covered",
-        coverage: "Campaign / social approvals + Audit Log.",
+        coverage:
+          "Approval hierarchy: campaign Marketing Manager + Department Head; social creator → approver; export needs approval. Audit Log is on.",
         task: "T-0.2",
       },
     ],
@@ -985,7 +1013,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "New lead, delayed follow-up, booking, cancel, no-show. User, manager, patient, marketing, agent, high-priority, escalation. Email/SMS/WhatsApp templates. Cliq.",
         status: "Covered",
-        coverage: "CRM workflows + Cliq alerts + reminder templates.",
+        coverage:
+          "CRM workflows, reminder templates, and supervisor alerts. Cliq only if added to the BRD (REQ-18).",
         task: "T-1.6",
       },
     ],
@@ -1052,7 +1081,8 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "Owner: Digital Director. Technical: IT Manager. BRD: AVP/EVP. UAT: AVP/EVP + Department Heads.",
         status: "Covered",
-        coverage: "RACI in the plan.",
+        coverage:
+          "Named owners: Digital Director, IT Manager, AVP/EVP BRD approver, UAT AVP/EVP + Department Heads. Teams to train: Marketing, Call Center, Operations, Support.",
         task: "REQ-02",
       },
       {
@@ -1078,7 +1108,7 @@ export const requirementSections: RequirementSection[] = [
         clientAnswer:
           "CRM, Marketing Automation, Desk, SalesIQ, Social, Projects, Analytics.",
         status: "Covered",
-        coverage: "CRM Plus suite map. Cliq and Survey support alerts and CSAT.",
+        coverage: "BRD apps only. Desk CSAT covers ticket surveys. Cliq needs a BRD add.",
         task: "T-0.1",
       },
       {
@@ -1120,8 +1150,17 @@ export const requirementSections: RequirementSection[] = [
         clientNeed: "UAT and handover",
         clientAnswer: "14 calendar days UAT. Closure certificate. 90-day in-scope support.",
         status: "Covered",
-        coverage: "Implement go-live section.",
+        coverage: "Implement go-live section. BRD contract controls are on Roadmap.",
         task: "T-10.2",
+      },
+      {
+        id: "BRD-07",
+        clientNeed: "Contract controls",
+        clientAnswer:
+          "Change Request, 5-day client reply, UAT criteria, deemed acceptance, training record, Riyadh visits, password duties, 90-day support, Closure Certificate.",
+        status: "Covered",
+        coverage: "Listed on the Roadmap page.",
+        task: "REQ-06",
       },
     ],
   },

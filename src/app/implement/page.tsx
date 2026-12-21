@@ -1,17 +1,26 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/SiteChrome";
-import { implementSections } from "@/data/content";
+import { brdControls, implementSections } from "@/data/content";
 
 export default function ImplementPage() {
   return (
     <>
       <PageHeader
         title="Micro-step runbook"
-        description="Configure Zoho in this order. After each section, test before moving on."
+        description="Confirm Requirements first. Then configure Zoho in this order. Support after go-live is 90 days of in-scope fixes."
       />
 
       <section className="section">
         <div className="wrap">
+          <div className="card mb-8">
+            <h2 className="text-xl">BRD contract controls</h2>
+            <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
+              {brdControls.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </div>
+
           <div className="mb-8 flex flex-wrap gap-2">
             {implementSections.map((s, i) => (
               <a
