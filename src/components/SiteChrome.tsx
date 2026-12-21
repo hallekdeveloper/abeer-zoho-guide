@@ -19,31 +19,12 @@ export function SiteNav() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-4 lg:flex">
-          {nav.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                data-active={active}
-                className={active ? "font-semibold" : undefined}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <Link href="/build" className="btn btn-primary !py-2 text-sm">
-          Zoho Build
+        <Link href="/requirements" className="btn btn-primary !py-2 text-sm">
+          Requirements
         </Link>
       </div>
 
-      <div className="wrap flex gap-3 overflow-x-auto pb-3 lg:hidden">
+      <div className="wrap flex flex-wrap gap-x-4 gap-y-2 pb-3">
         {nav.map((item) => {
           const active =
             item.href === "/"
@@ -54,7 +35,7 @@ export function SiteNav() {
               key={item.href}
               href={item.href}
               data-active={active}
-              className="shrink-0 whitespace-nowrap text-sm"
+              className={`whitespace-nowrap text-sm ${active ? "font-semibold" : ""}`}
             >
               {item.label}
             </Link>
@@ -73,7 +54,7 @@ export function SiteFooter() {
           <strong className="text-[var(--ink)]">Hallek Technologies</strong> ·
           Al Abeer · Zoho CRM Plus complete solution guide
         </span>
-        <span>BRD · Questionnaire · CRM Plus suite</span>
+        <span>BRD · Questionnaire · Requirements · Tasks</span>
       </div>
     </footer>
   );

@@ -16,7 +16,7 @@ const sans = Outfit({
 export const metadata: Metadata = {
   title: "Al Abeer Zoho CRM Plus | Complete Implementation Solution",
   description:
-    "Complete Zoho CRM Plus solution for Al Abeer Medical Group — suite apps, HIS C-Med & Grandstream integrations, flows, architecture, and micro-steps.",
+    "Al Abeer Zoho CRM Plus requirements, BRD coverage, questionnaire map, task plan, flows, and implementation steps.",
 };
 
 export default function RootLayout({

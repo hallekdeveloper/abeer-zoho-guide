@@ -48,7 +48,7 @@ export default function ChecklistPage() {
     <>
       <PageHeader
         title="Implementation checklist"
-        description="Tick steps as you finish them in Zoho. Progress saves in this browser."
+        description="Confirm Requirements first. Then tick build steps as you finish them in Zoho. Progress saves in this browser."
       />
 
       <section className="section">

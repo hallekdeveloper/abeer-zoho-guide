@@ -19,14 +19,14 @@ export default function HomePage() {
               micro-step. Watch data flows, then configure the suite.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/solution" className="btn btn-primary">
+              <Link href="/requirements" className="btn btn-primary">
+                Requirements coverage
+              </Link>
+              <Link href="/plan" className="btn btn-ghost">
+                Plan & tasks
+              </Link>
+              <Link href="/solution" className="btn btn-ghost">
                 Full CRM Plus solution
-              </Link>
-              <Link href="/flows" className="btn btn-ghost">
-                Animated flows
-              </Link>
-              <Link href="/implement" className="btn btn-ghost">
-                Micro-step runbook
               </Link>
             </div>
           </div>
@@ -53,27 +53,27 @@ export default function HomePage() {
         <div className="wrap">
           <h2>Start here</h2>
           <p className="lead">
-            Everything below is for <strong>Zoho CRM Plus</strong>. Open the
-            full solution first, then flows and the runbook.
+            Start with the client requirements. Then use the plan to create
+            tasks. Build only after the requirements pack is confirmed.
           </p>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                href: "/solution",
-                t: "1. CRM Plus solution",
-                d: "Complete suite map, R1–R4 releases, micro-details per app.",
+                href: "/requirements",
+                t: "1. Requirements",
+                d: "Questionnaire + BRD mapped line by line, with open items.",
                 anim: "rise",
               },
               {
-                href: "/flows",
-                t: "2. Process flows",
-                d: "Animated data packets + CRM Plus build steps under each flow.",
+                href: "/plan",
+                t: "2. Plan & tasks",
+                d: "REQ tasks first, then BRD phases with task IDs.",
                 anim: "rise-2",
               },
               {
-                href: "/architecture",
-                t: "3. Architecture",
-                d: "CRM Plus vs HIS C-Med vs Grandstream — what data goes where.",
+                href: "/solution",
+                t: "3. CRM Plus solution",
+                d: "Complete suite map and micro-details per app.",
                 anim: "rise-3",
               },
               {

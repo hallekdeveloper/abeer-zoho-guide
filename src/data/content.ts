@@ -362,6 +362,7 @@ export const implementSections: ImplementSection[] = [
     title: "Week 0 — CRM Plus prerequisites",
     intro: "Blockers. Confirm Zoho CRM Plus suite access before any config.",
     steps: [
+      "Confirm requirements first: walk /requirements with the client and close REQ-01 to REQ-17",
       "Confirm Zoho CRM Plus org + data center; enable CRM, MA, Campaigns, Desk, SalesIQ, Social, Projects, Analytics, Survey, Cliq",
       "Create admins: Hallek + Digital Director + IT Manager",
       "Enable Audit Log, field encryption, export restrictions",
@@ -482,6 +483,8 @@ export const implementSections: ImplementSection[] = [
 
 export const nav = [
   { href: "/", label: "Overview" },
+  { href: "/requirements", label: "Requirements" },
+  { href: "/plan", label: "Plan & Tasks" },
   { href: "/solution", label: "CRM Plus Solution" },
   { href: "/architecture", label: "Architecture" },
   { href: "/flows", label: "Flows" },

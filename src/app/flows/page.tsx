@@ -19,6 +19,7 @@ const toc = [
   { id: "reactivation", label: "5. Reactivation" },
   { id: "desk", label: "6. Support tickets" },
   { id: "architecture", label: "7. System architecture" },
+  { id: "channels", label: "8. Web / app / WhatsApp / calls" },
 ];
 
 export default function FlowsPage() {
@@ -159,6 +160,22 @@ export default function FlowsPage() {
                 "Zoho Projects replaces Asana for Marketing / IT / Ops",
                 "Analytics dashboards: CEO, Branch, Marketing, CC, Appointments, ROI, Support",
                 "Snapchat publishing stays native — leads still via LeadChain",
+              ]}
+            />
+
+            <FlowBlock
+              id="channels"
+              title="8. Website, app, WhatsApp, and call center"
+              purpose="Every remaining questionnaire channel enters CRM Plus, then follows assignment and HIS rules."
+              zohoWhere="LeadChain · Middleware · WhatsApp AI · Grandstream · SalesIQ"
+              chart={diagrams.systemArchitecture}
+              steps={[
+                "Website / landing forms send lead + UTM + consent + abandoned form to CRM",
+                "Mobile app sends leads, appointment requests, and abandoned bookings via middleware",
+                "WhatsApp inbound creates or updates the Lead and stores conversation ID",
+                "Grandstream click-to-call, call log, recording URL, and missed-call Lead/Task",
+                "SalesIQ AR/EN chat creates a CRM lead and can hand over to a live agent",
+                "Call-center reminder task if the patient does not confirm before the visit",
               ]}
             />
           </div>
