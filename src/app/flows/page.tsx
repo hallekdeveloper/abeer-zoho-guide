@@ -104,8 +104,8 @@ export default function FlowsPage() {
             <FlowBlock
               id="reminders"
               title="4. Appointment reminders"
-              purpose="One confirmation splits into two reminder packets (24h and 2h)."
-              zohoWhere="CRM Workflow · WhatsApp AI · SMS Deluge"
+              purpose="CRM enrols Marketing Automation. Consent, short-notice, and cancel rules decide which reminder packets go out."
+              zohoWhere="CRM enrols Marketing Automation · WhatsApp · SMS · call task"
               chart={diagrams.reminder}
               animated={<ReminderAnimatedFlow />}
               steps={[
@@ -129,7 +129,7 @@ export default function FlowsPage() {
                 "Formula/Inactive flag: no visit or appointment in last 180 days",
                 "Nightly workflow or MA segment: Inactive = true",
                 "MA journey: WA → SMS → Email → Call task (as in diagram)",
-                "Segments also: Diabetic, Dental, Lab, Optical, VIP, Post-surgery",
+                "Segments also: Dental, Lab, Optical, VIP. Diabetic / post-surgery only after DPO/legal OK",
                 "Campaign send requires Marketing Manager + Department Head approval",
               ]}
             />
@@ -142,7 +142,7 @@ export default function FlowsPage() {
               chart={diagrams.ticketFlow}
               steps={[
                 "Departments: Appointment, Billing, Complaints, Service Info, Feedback",
-                "Channels: email, web, chat, WhatsApp, call",
+                "Channels: email, web, chat, WhatsApp, call, social",
                 "Assign by Branch + Category + Service",
                 "SLA + escalation to Branch Manager then AVP",
                 "Link ticket to CRM Contact; CSAT on close",

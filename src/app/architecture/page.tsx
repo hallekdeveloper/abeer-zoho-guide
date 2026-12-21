@@ -24,7 +24,7 @@ export default function ArchitecturePage() {
               "LeadChain captures Meta, Google Lead Forms, TikTok, Snapchat, and LinkedIn. X needs a separate method.",
               "App/Website push leads and appointment requests into CRM",
               "CRM pushes appointment requests through middleware to HIS; HIS confirms back",
-              "Analytics reads CRM/Desk/MA (+ HIS non-clinical aggregates only)",
+              "Analytics reads CRM, Desk, MA, Social, HIS non-clinical aggregates, ad spend, and call / app / website / WhatsApp records stored in CRM",
             ]}
           />
 

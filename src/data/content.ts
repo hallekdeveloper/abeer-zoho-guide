@@ -114,7 +114,7 @@ export const apps = [
       "SLA & escalation rules",
       "Desk CSAT after close",
       "Linked to CRM patient records",
-      "Channels: email, chat, WA, call, web",
+      "Channels: email, chat, WA, call, web, social",
     ],
   },
   {
@@ -126,7 +126,7 @@ export const apps = [
       "Inactive patient reactivation (6 months)",
       "Promotional & health awareness",
       "Campaign approval workflow",
-      "Segments: VIP, branch, no-show…",
+      "Segments: VIP, branch, no-show. Health segments need DPO/legal OK",
     ],
   },
   {
