@@ -156,7 +156,7 @@ export const buildSpecs: AppBuildSpec[] = [
     ],
     blueprints: [
       { name: "BP_Lead_Journey", detail: "Transitions with guards: Branch+Service before Qualified; Lost_Reason on Lost; Appointment link before Appointment Booked" },
-      { name: "BP_Appointment_Lifecycle", detail: "Booked → Confirmed → Completed | Cancelled | No-Show | Rescheduled" },
+      { name: "BP_Appointment_Lifecycle", detail: "Booked → Confirmed or Rejected → Completed | Cancelled | No-Show | Rescheduled" },
     ],
     assignmentRules: [
       { name: "AR_Lead_Branch_Service_Language", detail: "Criteria order: Preferred_Branch + Service_Interest + Preferred_Language → Round-robin users in branch CC group" },

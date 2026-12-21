@@ -240,7 +240,7 @@ PENDING: client sign-off REQ-05
     app: "Zoho CRM",
     module: "Appointments (Custom Module)",
     purpose:
-      "Controls appointment request lifecycle. CRM creates Booked request; HIS confirms; then Completed / Cancelled / No-Show / Rescheduled.",
+      "Controls appointment request lifecycle. CRM creates Booked request; HIS confirms or rejects; then Completed / Cancelled / No-Show / Rescheduled.",
     mermaid: `flowchart TD
   A[Booked\\nCRM request created] -->|TR_Confirm\\nHIS sync / Operations| B[Confirmed]
   A -->|TR_Reject\\nHIS no slot| R[Rejected]
@@ -259,7 +259,7 @@ PENDING: client sign-off REQ-05
       "Lookups: Related_Lead, Related_Contact, Branch",
       "Fields: Requested_Slot, HIS_Appointment_ID, Reminder_24h_Sent, Reminder_2h_Sent",
       "Middleware / fn_pushAppointmentRequestToHIS working in sandbox (or manual confirm for UAT)",
-      "WF_Appt_Confirmed_Schedule_Reminders exists",
+      "WF_Appt_Confirmed_Enrol_MA exists",
     ],
     requiredFieldsBeforeEnable: [
       { label: "Status", apiName: "Status", why: "Blueprint stage field" },
@@ -296,7 +296,7 @@ PENDING: client sign-off REQ-05
         requiredFields: ["Branch", "Service", "Requested_Slot", "HIS_Appointment_ID"],
         criteria: "HIS returns Confirmed + Appt ID",
         afterActions: [
-          "WF_Appt_Confirmed_Schedule_Reminders",
+          "WF_Appt_Confirmed_Enrol_MA",
           "Update related Lead_Status → Appointment Booked",
           "fn_convertLeadOnConfirm when HIS confirms or MRN exists",
         ],
@@ -374,7 +374,7 @@ MANDATORY FIELDS:
 - Cancel_Reason
 
 AFTER TR_Confirm RUN:
-- WF_Appt_Confirmed_Schedule_Reminders
+- WF_Appt_Confirmed_Enrol_MA
 `,
   },
   {
